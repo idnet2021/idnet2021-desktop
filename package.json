@@ -1,0 +1,36 @@
+
+{
+  "name": "idnet2021-billing-desktop",
+  "version": "1.0.0",
+  "description": "IDNET2021 Billing System Desktop",
+  "main": "main.js",
+  "author": "IDNET2021",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.idnet2021.billing",
+    "productName": "IDNET2021 Billing System",
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/idnet2021.ico",
+      "artifactName": "IDNET2021-Billing-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
